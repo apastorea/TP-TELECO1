@@ -1,0 +1,1360 @@
+options:
+  parameters:
+    author: aldop
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: task6_mqam_awgn_test
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Task 6 - M-QAM con canal AWGN
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: M
+  id: variable_qtgui_chooser
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: Orden M-QAM
+    label0: '0'
+    label1: '1'
+    label2: '2'
+    label3: '3'
+    label4: '4'
+    labels: '["8-QAM", "16-QAM", "32-QAM", "64-QAM", "128-QAM", "256-QAM"]'
+    num_opts: '0'
+    option0: '8'
+    option1: '16'
+    option2: '32'
+    option3: '64'
+    option4: '128'
+    options: '[8, 16, 32, 64, 128, 256]'
+    orient: Qt.QVBoxLayout
+    type: int
+    value: '16'
+    widget: combo_box
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [840, 16.0]
+    rotation: 0
+    state: enabled
+- name: M_I
+  id: variable
+  parameters:
+    comment: ''
+    value: 1 << k_I
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [552, 16.0]
+    rotation: 0
+    state: enabled
+- name: M_Q
+  id: variable
+  parameters:
+    comment: ''
+    value: 1 << k_Q
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [616, 16.0]
+    rotation: 0
+    state: enabled
+- name: bits_per_symbol
+  id: variable
+  parameters:
+    comment: ''
+    value: int(math.log2(M))
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [296, 16.0]
+    rotation: 0
+    state: enabled
+- name: channel_gain
+  id: variable
+  parameters:
+    comment: ''
+    value: '1.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1016, 24.0]
+    rotation: 0
+    state: enabled
+- name: file_len
+  id: variable
+  parameters:
+    comment: ''
+    value: '420'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [296, 88.0]
+    rotation: 0
+    state: enabled
+- name: k_I
+  id: variable
+  parameters:
+    comment: ''
+    value: (bits_per_symbol + 1) // 2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [416, 16.0]
+    rotation: 0
+    state: enabled
+- name: k_Q
+  id: variable
+  parameters:
+    comment: ''
+    value: bits_per_symbol // 2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [480, 16.0]
+    rotation: 0
+    state: enabled
+- name: noise_amp
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: Amplitud AWGN
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0'
+    step: '0.01'
+    stop: '0.5'
+    value: '0.00'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1136, 24.0]
+    rotation: 0
+    state: enabled
+- name: num_output_bytes
+  id: variable
+  parameters:
+    comment: ''
+    value: file_len
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [624, 176.0]
+    rotation: 0
+    state: enabled
+- name: num_symbols
+  id: variable
+  parameters:
+    comment: ''
+    value: (file_len * 8 + bits_per_symbol - 1) // bits_per_symbol
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [512, 176.0]
+    rotation: 0
+    state: enabled
+- name: qam_norm
+  id: variable
+  parameters:
+    comment: ''
+    value: math.sqrt((M_I**2 + M_Q**2 - 2) / 3.0)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [200, 88.0]
+    rotation: 0
+    state: enabled
+- name: rolloff
+  id: variable
+  parameters:
+    comment: ''
+    value: '0.35'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [552, 88.0]
+    rotation: 0
+    state: enabled
+- name: rrc_taps_rx
+  id: variable
+  parameters:
+    comment: ''
+    value: "firdes.root_raised_cosine(\n    1.0,\n    samp_rate,\n    symbol_rate,\n\
+      \    rolloff,\n    span_symbols * sps + 1\n)"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [352, 176.0]
+    rotation: 0
+    state: enabled
+- name: rrc_taps_tx
+  id: variable
+  parameters:
+    comment: ''
+    value: "firdes.root_raised_cosine(\n    sps,\n    samp_rate,\n    symbol_rate,\n\
+      \    rolloff,\n    span_symbols * sps + 1\n)"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [200, 176.0]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: symbol_rate * sps
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [200, 12]
+    rotation: 0
+    state: enabled
+- name: sample_phase
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: Fase de muestreo
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: int
+    start: '0'
+    step: '1'
+    stop: '7'
+    value: '1'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [840, 168.0]
+    rotation: 0
+    state: enabled
+- name: span_symbols
+  id: variable
+  parameters:
+    comment: ''
+    value: '11'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [632, 88.0]
+    rotation: 0
+    state: enabled
+- name: sps
+  id: variable
+  parameters:
+    comment: ''
+    value: '8'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [480, 88.0]
+    rotation: 0
+    state: enabled
+- name: symbol_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '500'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [376, 88.0]
+    rotation: 0
+    state: enabled
+- name: analog_noise_source_x_0
+  id: analog_noise_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: noise_amp
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    noise_type: analog.GR_GAUSSIAN
+    seed: '0'
+    type: complex
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [880, 488.0]
+    rotation: 0
+    state: enabled
+- name: blocks_add_xx_0
+  id: blocks_add_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1032, 360.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_0
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: ''
+    file: C:\Users\aldop\OneDrive\Documentos\UCA\2026\Teleco 1\TPF\task6_m_qam_2\rx_symbols.bin
+    type: byte
+    unbuffered: 'False'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2456, 472.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_0_0
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: ''
+    file: C:\Users\aldop\OneDrive\Documentos\UCA\2026\Teleco 1\TPF\task6_m_qam_2\tx_symbols.bin
+    type: byte
+    unbuffered: 'False'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [392, 528.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_1
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: ''
+    file: C:\Users\aldop\OneDrive\Documentos\UCA\2026\Teleco 1\TPF\task6_m_qam_2\task6_test_420_rx.bin
+    type: byte
+    unbuffered: 'True'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2448, 344.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_source_0
+  id: blocks_file_source
+  parameters:
+    affinity: ''
+    alias: ''
+    begin_tag: pmt.PMT_NIL
+    comment: ''
+    file: C:\Users\aldop\OneDrive\Documentos\UCA\2026\Teleco 1\TPF\task6_m_qam_2\task6_test_420.bin
+    length: '0'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    repeat: 'True'
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 320.0]
+    rotation: 0
+    state: enabled
+- name: blocks_head_0
+  id: blocks_head
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: file_len
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2288, 360.0]
+    rotation: 0
+    state: enabled
+- name: blocks_head_1
+  id: blocks_head
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: num_symbols
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [224, 544.0]
+    rotation: 0
+    state: enabled
+- name: blocks_head_2
+  id: blocks_head
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: num_symbols
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2272, 488.0]
+    rotation: 0
+    state: enabled
+- name: blocks_keep_one_in_n_0
+  id: blocks_keep_one_in_n
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    n: sps
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1680, 376.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_const_vxx_0
+  id: blocks_multiply_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    const: channel_gain
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [872, 352.0]
+    rotation: 0
+    state: enabled
+- name: blocks_repack_bits_bb_0
+  id: blocks_repack_bits_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    align_output: 'False'
+    comment: 'Repack Bits TX
+
+      A verificar'
+    endianness: gr.GR_LSB_FIRST
+    k: '8'
+    l: bits_per_symbol
+    len_tag_key: '""'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [208, 344.0]
+    rotation: 0
+    state: enabled
+- name: blocks_repack_bits_bb_1
+  id: blocks_repack_bits_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    align_output: 'False'
+    comment: Repack Bits RX
+    endianness: gr.GR_LSB_FIRST
+    k: bits_per_symbol
+    l: '8'
+    len_tag_key: '""'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2096, 352.0]
+    rotation: 0
+    state: enabled
+- name: blocks_skiphead_0
+  id: blocks_skiphead
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: (span_symbols - 1) * sps + sample_phase
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1488, 368.0]
+    rotation: 0
+    state: enabled
+- name: blocks_throttle2_0
+  id: blocks_throttle2
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    ignoretag: 'True'
+    limit: auto
+    maximum: '0.1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_second: samp_rate
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1120, 360.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_0
+  id: epy_block
+  parameters:
+    M: M
+    _source_code: "\"\"\"\nMapper M-QAM rectangular con codificaci\xF3n Gray separable.\n\
+      \nEntrada:\n    uint8\n    Un \xEDndice binario por s\xEDmbolo:\n        u \u2208\
+      \ {0, ..., M-1}\n\nSalida:\n    complex64\n    Un punto normalizado de la constelaci\xF3\
+      n M-QAM.\n\nGeometr\xEDas:\n      8-QAM ->  4 x  2\n     16-QAM ->  4 x  4\n\
+      \     32-QAM ->  8 x  4\n     64-QAM ->  8 x  8\n    128-QAM -> 16 x  8\n  \
+      \  256-QAM -> 16 x 16\n\nOperaciones:\n    1. Divide los bits entre los ejes\
+      \ I y Q.\n    2. Convierte binario a Gray en cada eje.\n    3. Convierte cada\
+      \ \xEDndice Gray en un nivel PAM impar.\n    4. Normaliza la constelaci\xF3\
+      n a energ\xEDa media unitaria.\n\"\"\"\n\nimport math\n\nimport numpy as np\n\
+      from gnuradio import gr\n\n\nclass blk(gr.sync_block):\n    \"\"\"Mapper M-QAM\
+      \ rectangular con codificaci\xF3n Gray.\"\"\"\n\n    VALID_M = (8, 16, 32, 64,\
+      \ 128, 256)\n\n    def __init__(self, M=16):\n        gr.sync_block.__init__(\n\
+      \            self,\n            name=\"M-QAM Mapper Rectangular Gray\",\n  \
+      \          in_sig=[np.uint8],\n            out_sig=[np.complex64],\n       \
+      \ )\n\n        self.M = 16\n        self.k = 4\n        self.k_i = 2\n     \
+      \   self.k_q = 2\n        self.m_i = 4\n        self.m_q = 4\n        self.norm\
+      \ = math.sqrt(10.0)\n\n        self.set_M(M)\n\n    @staticmethod\n    def _binary_to_gray(value):\n\
+      \        \"\"\"\n        Convierte un entero binario a Gray.\n\n        g =\
+      \ b XOR (b >> 1)\n        \"\"\"\n        value = int(value)\n        return\
+      \ value ^ (value >> 1)\n\n    def set_M(self, M):\n        \"\"\"\n        Configura\
+      \ la geometr\xEDa y normalizaci\xF3n de la constelaci\xF3n.\n\n        El valor\
+      \ de M debe seleccionarse antes de iniciar el flowgraph.\n        \"\"\"\n \
+      \       M = int(M)\n\n        if M not in self.VALID_M:\n            raise ValueError(\n\
+      \                f\"M={M} no v\xE1lido. Use uno de {self.VALID_M}.\"\n     \
+      \       )\n\n        self.M = M\n        self.k = int(math.log2(M))\n\n    \
+      \    self.k_i = (self.k + 1) // 2\n        self.k_q = self.k // 2\n\n      \
+      \  self.m_i = 1 << self.k_i\n        self.m_q = 1 << self.k_q\n\n        self.norm\
+      \ = math.sqrt(\n            (self.m_i**2 + self.m_q**2 - 2) / 3.0\n        )\n\
+      \n    def work(self, input_items, output_items):\n        indices_in = input_items[0]\n\
+      \        symbols_out = output_items[0]\n\n        q_mask = self.m_q - 1\n\n\
+      \        for n, symbol_index in enumerate(indices_in):\n            u = int(symbol_index)\n\
+      \n            if u >= self.M:\n                u %= self.M\n\n            #\
+      \ Bits m\xE1s significativos para I.\n            binary_i = u >> self.k_q\n\
+      \n            # Bits menos significativos para Q.\n            binary_q = u\
+      \ & q_mask\n\n            # Mapeo Gray por eje.\n            gray_i = self._binary_to_gray(binary_i)\n\
+      \            gray_q = self._binary_to_gray(binary_q)\n\n            # Niveles\
+      \ PAM:\n            # A_L(p) = 2p - (L - 1)\n            level_i = 2 * gray_i\
+      \ - (self.m_i - 1)\n            level_q = 2 * gray_q - (self.m_q - 1)\n\n  \
+      \          symbol = complex(level_i, level_q) / self.norm\n            symbols_out[n]\
+      \ = np.complex64(symbol)\n\n        return len(indices_in)"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: "('M-QAM Mapper Rectangular Gray', 'blk', [('M', '16')], [('0', 'byte',\
+      \ 1)], [('0', 'complex', 1)], 'Mapper M-QAM rectangular con codificaci\xF3n\
+      \ Gray.', ['M'])"
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [400, 352.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_1
+  id: epy_block
+  parameters:
+    M: M
+    _source_code: "\"\"\"\nDemapper M-QAM rectangular con decisi\xF3n dura.\n\nEntrada:\n\
+      \    complex64\n    Una muestra compleja por s\xEDmbolo.\n\nSalida:\n    uint8\n\
+      \    \xCDndice binario estimado:\n        u_hat \u2208 {0, ..., M-1}\n\nOperaciones:\n\
+      \    1. Desnormaliza las componentes I y Q.\n    2. Decide el nivel PAM m\xE1\
+      s cercano en cada eje.\n    3. Convierte Gray a binario.\n    4. Recompone el\
+      \ \xEDndice original de k bits.\n\"\"\"\n\nimport math\n\nimport numpy as np\n\
+      from gnuradio import gr\n\n\nclass blk(gr.sync_block):\n    \"\"\"Demapper M-QAM\
+      \ rectangular con decisi\xF3n dura.\"\"\"\n\n    VALID_M = (8, 16, 32, 64, 128,\
+      \ 256)\n\n    def __init__(self, M=16):\n        gr.sync_block.__init__(\n \
+      \           self,\n            name=\"M-QAM Demapper Rectangular Gray\",\n \
+      \           in_sig=[np.complex64],\n            out_sig=[np.uint8],\n      \
+      \  )\n\n        self.M = 16\n        self.k = 4\n        self.k_i = 2\n    \
+      \    self.k_q = 2\n        self.m_i = 4\n        self.m_q = 4\n        self.norm\
+      \ = math.sqrt(10.0)\n\n        self.set_M(M)\n\n    @staticmethod\n    def _gray_to_binary(gray_value):\n\
+      \        \"\"\"\n        Convierte un entero Gray al entero binario original.\n\
+      \n        b = g XOR (g >> 1) XOR (g >> 2) XOR ...\n        \"\"\"\n        gray_value\
+      \ = int(gray_value)\n        binary_value = 0\n\n        while gray_value:\n\
+      \            binary_value ^= gray_value\n            gray_value >>= 1\n\n  \
+      \      return binary_value\n\n    @staticmethod\n    def _nearest_pam_position(value,\
+      \ number_of_levels):\n        \"\"\"\n        Decide la posici\xF3n PAM uniforme\
+      \ m\xE1s cercana.\n\n        Niveles:\n            -(L-1), -(L-3), ..., +(L-3),\
+      \ +(L-1)\n\n        Posici\xF3n estimada:\n            p = round((value + L\
+      \ - 1) / 2)\n        \"\"\"\n        position = int(\n            math.floor(\n\
+      \                (\n                    float(value)\n                    +\
+      \ number_of_levels\n                    - 1\n                ) / 2.0\n     \
+      \           + 0.5\n            )\n        )\n\n        return max(\n       \
+      \     0,\n            min(number_of_levels - 1, position),\n        )\n\n  \
+      \  def set_M(self, M):\n        \"\"\"\n        Configura la geometr\xEDa y\
+      \ normalizaci\xF3n de la constelaci\xF3n.\n\n        El valor de M debe seleccionarse\
+      \ antes de iniciar el flowgraph.\n        \"\"\"\n        M = int(M)\n\n   \
+      \     if M not in self.VALID_M:\n            raise ValueError(\n           \
+      \     f\"M={M} no v\xE1lido. Use uno de {self.VALID_M}.\"\n            )\n\n\
+      \        self.M = M\n        self.k = int(math.log2(M))\n\n        self.k_i\
+      \ = (self.k + 1) // 2\n        self.k_q = self.k // 2\n\n        self.m_i =\
+      \ 1 << self.k_i\n        self.m_q = 1 << self.k_q\n\n        self.norm = math.sqrt(\n\
+      \            (self.m_i**2 + self.m_q**2 - 2) / 3.0\n        )\n\n    def work(self,\
+      \ input_items, output_items):\n        symbols_in = input_items[0]\n       \
+      \ indices_out = output_items[0]\n\n        for n, received_symbol in enumerate(symbols_in):\n\
+      \            # Retorno a los niveles PAM no normalizados.\n            received_i\
+      \ = (\n                float(received_symbol.real) * self.norm\n           \
+      \ )\n\n            received_q = (\n                float(received_symbol.imag)\
+      \ * self.norm\n            )\n\n            # Decisi\xF3n independiente por\
+      \ m\xEDnima distancia.\n            gray_i = self._nearest_pam_position(\n \
+      \               received_i,\n                self.m_i,\n            )\n\n  \
+      \          gray_q = self._nearest_pam_position(\n                received_q,\n\
+      \                self.m_q,\n            )\n\n            # Conversi\xF3n Gray\
+      \ -> binario.\n            binary_i = self._gray_to_binary(gray_i)\n       \
+      \     binary_q = self._gray_to_binary(gray_q)\n\n            # Recomposici\xF3\
+      n de los k bits originales.\n            symbol_index = (\n                (binary_i\
+      \ << self.k_q)\n                | binary_q\n            )\n\n            indices_out[n]\
+      \ = np.uint8(symbol_index)\n\n        return len(symbols_in)"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: "('M-QAM Demapper Rectangular Gray', 'blk', [('M', '16')], [('0', 'complex',\
+      \ 1)], [('0', 'byte', 1)], 'Demapper M-QAM rectangular con decisi\xF3n dura.',\
+      \ ['M'])"
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1832, 360.0]
+    rotation: 0
+    state: enabled
+- name: fir_filter_xxx_0
+  id: fir_filter_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    decim: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_delay: '0'
+    taps: rrc_taps_rx
+    type: ccf
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1272, 360.0]
+    rotation: 0
+    state: enabled
+- name: import_0
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: import math
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [744, 16.0]
+    rotation: 0
+    state: enabled
+- name: import_1
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: from gnuradio.filter import firdes
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1272, 24.0]
+    rotation: 0
+    state: enabled
+- name: interp_fir_filter_xxx_0
+  id: interp_fir_filter_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    interp: sps
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_delay: '0'
+    taps: rrc_taps_tx
+    type: ccf
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [672, 344.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_const_sink_x_0
+  id: qtgui_const_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    grid: 'True'
+    gui_hint: ''
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    marker1: '0'
+    marker10: '0'
+    marker2: '0'
+    marker3: '0'
+    marker4: '0'
+    marker5: '0'
+    marker6: '0'
+    marker7: '0'
+    marker8: '0'
+    marker9: '0'
+    name: "\"Constelaci\xF3n RX Muestreada\""
+    nconnections: '1'
+    size: '256'
+    style1: '0'
+    style10: '0'
+    style2: '0'
+    style3: '0'
+    style4: '0'
+    style5: '0'
+    style6: '0'
+    style7: '0'
+    style8: '0'
+    style9: '0'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    xmax: '2'
+    xmin: '-2'
+    ymax: '2'
+    ymin: '-2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1840, 456.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_const_sink_x_0_0
+  id: qtgui_const_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    grid: 'True'
+    gui_hint: ''
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    marker1: '0'
+    marker10: '0'
+    marker2: '0'
+    marker3: '0'
+    marker4: '0'
+    marker5: '0'
+    marker6: '0'
+    marker7: '0'
+    marker8: '0'
+    marker9: '0'
+    name: "\"Constelaci\xF3n TX de S\xEDmbolos\""
+    nconnections: '1'
+    size: '256'
+    style1: '0'
+    style10: '0'
+    style2: '0'
+    style3: '0'
+    style4: '0'
+    style5: '0'
+    style6: '0'
+    style7: '0'
+    style8: '0'
+    style9: '0'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    xmax: '2'
+    xmin: '-2'
+    ymax: '2'
+    ymin: '-2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [648, 488.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    average: '1.0'
+    axislabels: 'True'
+    bw: samp_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'False'
+    fc: '0'
+    fftsize: '1024'
+    freqhalf: 'True'
+    grid: 'False'
+    gui_hint: ''
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '""'
+    nconnections: '1'
+    norm_window: 'False'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [880, 592.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_1
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    average: '1.0'
+    axislabels: 'True'
+    bw: samp_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'False'
+    fc: '0'
+    fftsize: '1024'
+    freqhalf: 'True'
+    grid: 'False'
+    gui_hint: ''
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '""'
+    nconnections: '1'
+    norm_window: 'False'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1480, 456.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_0
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'False'
+    gui_hint: ''
+    label1: Signal 1
+    label10: Signal 10
+    label2: Signal 2
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '""'
+    nconnections: '1'
+    size: '1024'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [880, 680.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_1
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'False'
+    gui_hint: ''
+    label1: Signal 1
+    label10: Signal 10
+    label2: Signal 2
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '""'
+    nconnections: '1'
+    size: '1024'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1480, 560.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [analog_noise_source_x_0, '0', blocks_add_xx_0, '1']
+- [blocks_add_xx_0, '0', blocks_throttle2_0, '0']
+- [blocks_file_source_0, '0', blocks_repack_bits_bb_0, '0']
+- [blocks_head_0, '0', blocks_file_sink_1, '0']
+- [blocks_head_1, '0', blocks_file_sink_0_0, '0']
+- [blocks_head_2, '0', blocks_file_sink_0, '0']
+- [blocks_keep_one_in_n_0, '0', epy_block_1, '0']
+- [blocks_keep_one_in_n_0, '0', qtgui_const_sink_x_0, '0']
+- [blocks_multiply_const_vxx_0, '0', blocks_add_xx_0, '0']
+- [blocks_repack_bits_bb_0, '0', blocks_head_1, '0']
+- [blocks_repack_bits_bb_0, '0', epy_block_0, '0']
+- [blocks_repack_bits_bb_1, '0', blocks_head_0, '0']
+- [blocks_skiphead_0, '0', blocks_keep_one_in_n_0, '0']
+- [blocks_throttle2_0, '0', fir_filter_xxx_0, '0']
+- [epy_block_0, '0', interp_fir_filter_xxx_0, '0']
+- [epy_block_0, '0', qtgui_const_sink_x_0_0, '0']
+- [epy_block_1, '0', blocks_head_2, '0']
+- [epy_block_1, '0', blocks_repack_bits_bb_1, '0']
+- [fir_filter_xxx_0, '0', blocks_skiphead_0, '0']
+- [fir_filter_xxx_0, '0', qtgui_freq_sink_x_1, '0']
+- [fir_filter_xxx_0, '0', qtgui_time_sink_x_1, '0']
+- [interp_fir_filter_xxx_0, '0', blocks_multiply_const_vxx_0, '0']
+- [interp_fir_filter_xxx_0, '0', qtgui_freq_sink_x_0, '0']
+- [interp_fir_filter_xxx_0, '0', qtgui_time_sink_x_0, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0

@@ -1,0 +1,8 @@
+gst-launch-1.0 -v ^
+udpsrc port=6000 caps="video/mpegts,systemstream=true,packetsize=188" ^
+! tsparse ^
+! tsdemux ^
+! h264parse ^
+! avdec_h264 ^
+! videoconvert ^
+! autovideosink sync=false

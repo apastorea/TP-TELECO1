@@ -1,0 +1,1350 @@
+options:
+  parameters:
+    author: Aldo Pastore
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: task6_mqam_sdr_rx
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Task 6 - M-QAM SDR RX - RTL-SDR
+    window_size: (1600,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 16.0]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: M
+  id: variable_qtgui_chooser
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: Orden M-QAM
+    label0: '0'
+    label1: '1'
+    label2: '2'
+    label3: '3'
+    label4: '4'
+    labels: '["8-QAM", "16-QAM", "32-QAM", "64-QAM", "128-QAM", "256-QAM"]'
+    num_opts: '0'
+    option0: '8'
+    option1: '16'
+    option2: '32'
+    option3: '64'
+    option4: '128'
+    options: '[8, 16, 32, 64, 128, 256]'
+    orient: Qt.QVBoxLayout
+    type: int
+    value: '16'
+    widget: combo_box
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1160, 16.0]
+    rotation: 0
+    state: enabled
+- name: bits_per_symbol
+  id: variable
+  parameters:
+    comment: ''
+    value: int(math.log2(M))
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [296, 16.0]
+    rotation: 0
+    state: enabled
+- name: channel_decim
+  id: variable
+  parameters:
+    comment: ''
+    value: int(rf_samp_rate // channel_rate)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [664, 224.0]
+    rotation: 0
+    state: enabled
+- name: channel_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: 400e3
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [984, 16.0]
+    rotation: 0
+    state: enabled
+- name: channel_taps
+  id: variable
+  parameters:
+    comment: ''
+    value: "firdes.low_pass(\n    1.0,\n    rf_samp_rate,\n    60e3,\n    40e3,\n\
+      \    window.WIN_HAMMING\n)"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [976, 120.0]
+    rotation: 0
+    state: enabled
+- name: corr_threshold
+  id: variable
+  parameters:
+    comment: ''
+    value: '0.70'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [864, 16.0]
+    rotation: 0
+    state: enabled
+- name: data_frame_symbols
+  id: variable
+  parameters:
+    comment: ''
+    value: "(\n    frame_bytes * 8\n    + bits_per_symbol\n    - 1\n) // bits_per_symbol"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [368, 120.0]
+    rotation: 0
+    state: enabled
+- name: file_len
+  id: variable
+  parameters:
+    comment: ''
+    value: '420'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [408, 16.0]
+    rotation: 0
+    state: enabled
+- name: fine_freq
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: ''
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: -20e3
+    step: '10'
+    stop: 20e3
+    value: '0'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1344, 32.0]
+    rotation: 0
+    state: enabled
+- name: frame_bytes
+  id: variable
+  parameters:
+    comment: ''
+    value: header_len + payload_len
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [416, 224.0]
+    rotation: 0
+    state: enabled
+- name: freq
+  id: variable
+  parameters:
+    comment: ''
+    value: 915e6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [632, 120.0]
+    rotation: 0
+    state: enabled
+- name: header_len
+  id: variable
+  parameters:
+    comment: ''
+    value: '4'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [304, 224.0]
+    rotation: 0
+    state: enabled
+- name: payload_len
+  id: variable
+  parameters:
+    comment: ''
+    value: file_len
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [192, 224.0]
+    rotation: 0
+    state: enabled
+- name: preamble_len
+  id: variable
+  parameters:
+    comment: ''
+    value: '64'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [512, 120.0]
+    rotation: 0
+    state: enabled
+- name: preamble_seed
+  id: variable
+  parameters:
+    comment: ''
+    value: '44257'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [544, 224.0]
+    rotation: 0
+    state: enabled
+- name: rf_samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: 2e6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [872, 120.0]
+    rotation: 0
+    state: enabled
+- name: rolloff
+  id: variable
+  parameters:
+    comment: ''
+    value: '0.35'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [664, 16.0]
+    rotation: 0
+    state: enabled
+- name: rrc_taps_rx
+  id: variable
+  parameters:
+    comment: ''
+    value: "firdes.root_raised_cosine(\n    1.0,\n    samp_rate,\n    symbol_rate,\n\
+      \    rolloff,\n    span_symbols * sps + 1\n)"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [216, 120.0]
+    rotation: 0
+    state: enabled
+- name: rx_resamp_decim
+  id: variable
+  parameters:
+    comment: ''
+    value: int(channel_rate // samp_rate)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [784, 224.0]
+    rotation: 0
+    state: enabled
+- name: rx_resamp_interp
+  id: variable
+  parameters:
+    comment: ''
+    value: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [728, 120.0]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: symbol_rate * sps
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [200, 12]
+    rotation: 0
+    state: enabled
+- name: span_symbols
+  id: variable
+  parameters:
+    comment: ''
+    value: '11'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [744, 16.0]
+    rotation: 0
+    state: enabled
+- name: sps
+  id: variable
+  parameters:
+    comment: ''
+    value: '8'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [592, 16.0]
+    rotation: 0
+    state: enabled
+- name: symbol_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: 25e3
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [488, 16.0]
+    rotation: 0
+    state: enabled
+- name: analog_agc_xx_0
+  id: analog_agc_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    gain: '10'
+    max_gain: '100'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rate: 1e-3
+    reference: '1.0'
+    type: complex
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [608, 392.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_0
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: ''
+    file: C:\Users\aldop\OneDrive\Documentos\UCA\2026\Teleco 1\TPF\task6_m_qam_2\rx_symbols.bin
+    type: byte
+    unbuffered: 'False'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2208, 480.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_1
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: ''
+    file: C:\Users\aldop\OneDrive\Documentos\UCA\2026\Teleco 1\TPF\task6_m_qam_2\framed_bytes_rx.bin
+    type: byte
+    unbuffered: 'True'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2384, 352.0]
+    rotation: 0
+    state: enabled
+- name: blocks_head_0
+  id: blocks_head
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: frame_bytes
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2224, 368.0]
+    rotation: 0
+    state: enabled
+- name: blocks_head_2
+  id: blocks_head
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: data_frame_symbols
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2048, 496.0]
+    rotation: 0
+    state: enabled
+- name: blocks_repack_bits_bb_1
+  id: blocks_repack_bits_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    align_output: 'False'
+    comment: Repack Bits RX
+    endianness: gr.GR_LSB_FIRST
+    k: bits_per_symbol
+    l: '8'
+    len_tag_key: '""'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2040, 360.0]
+    rotation: 0
+    state: enabled
+- name: dc_blocker_xx_0
+  id: dc_blocker_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    length: '32'
+    long_form: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: cc
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [208, 440.0]
+    rotation: 0
+    state: disabled
+- name: digital_costas_loop_cc_0
+  id: digital_costas_loop_cc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    order: '4'
+    use_snr: 'False'
+    w: '0.01'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1320, 208.0]
+    rotation: 0
+    state: enabled
+- name: digital_symbol_sync_xx_0
+  id: digital_symbol_sync_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    constellation: digital.constellation_bpsk().base()
+    damping: '1.0'
+    loop_bw: '0.01'
+    max_dev: '1.5'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nfilters: '128'
+    osps: '1'
+    pfb_mf_taps: '[]'
+    resamp_type: digital.IR_MMSE_8TAP
+    sps: sps
+    ted_gain: '1.0'
+    ted_type: digital.TED_GARDNER
+    type: cc
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1200, 360.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_1
+  id: epy_block
+  parameters:
+    M: M
+    _source_code: "\"\"\"\nDemapper M-QAM rectangular con decisi\xF3n dura.\n\nEntrada:\n\
+      \    complex64\n    Una muestra compleja por s\xEDmbolo.\n\nSalida:\n    uint8\n\
+      \    \xCDndice binario estimado:\n        u_hat \u2208 {0, ..., M-1}\n\nOperaciones:\n\
+      \    1. Desnormaliza las componentes I y Q.\n    2. Decide el nivel PAM m\xE1\
+      s cercano en cada eje.\n    3. Convierte Gray a binario.\n    4. Recompone el\
+      \ \xEDndice original de k bits.\n\"\"\"\n\nimport math\n\nimport numpy as np\n\
+      from gnuradio import gr\n\n\nclass blk(gr.sync_block):\n    \"\"\"Demapper M-QAM\
+      \ rectangular con decisi\xF3n dura.\"\"\"\n\n    VALID_M = (8, 16, 32, 64, 128,\
+      \ 256)\n\n    def __init__(self, M=16):\n        gr.sync_block.__init__(\n \
+      \           self,\n            name=\"M-QAM Demapper Rectangular Gray\",\n \
+      \           in_sig=[np.complex64],\n            out_sig=[np.uint8],\n      \
+      \  )\n\n        self.M = 16\n        self.k = 4\n        self.k_i = 2\n    \
+      \    self.k_q = 2\n        self.m_i = 4\n        self.m_q = 4\n        self.norm\
+      \ = math.sqrt(10.0)\n\n        self.set_M(M)\n\n    @staticmethod\n    def _gray_to_binary(gray_value):\n\
+      \        \"\"\"\n        Convierte un entero Gray al entero binario original.\n\
+      \n        b = g XOR (g >> 1) XOR (g >> 2) XOR ...\n        \"\"\"\n        gray_value\
+      \ = int(gray_value)\n        binary_value = 0\n\n        while gray_value:\n\
+      \            binary_value ^= gray_value\n            gray_value >>= 1\n\n  \
+      \      return binary_value\n\n    @staticmethod\n    def _nearest_pam_position(value,\
+      \ number_of_levels):\n        \"\"\"\n        Decide la posici\xF3n PAM uniforme\
+      \ m\xE1s cercana.\n\n        Niveles:\n            -(L-1), -(L-3), ..., +(L-3),\
+      \ +(L-1)\n\n        Posici\xF3n estimada:\n            p = round((value + L\
+      \ - 1) / 2)\n        \"\"\"\n        position = int(\n            math.floor(\n\
+      \                (\n                    float(value)\n                    +\
+      \ number_of_levels\n                    - 1\n                ) / 2.0\n     \
+      \           + 0.5\n            )\n        )\n\n        return max(\n       \
+      \     0,\n            min(number_of_levels - 1, position),\n        )\n\n  \
+      \  def set_M(self, M):\n        \"\"\"\n        Configura la geometr\xEDa y\
+      \ normalizaci\xF3n de la constelaci\xF3n.\n\n        El valor de M debe seleccionarse\
+      \ antes de iniciar el flowgraph.\n        \"\"\"\n        M = int(M)\n\n   \
+      \     if M not in self.VALID_M:\n            raise ValueError(\n           \
+      \     f\"M={M} no v\xE1lido. Use uno de {self.VALID_M}.\"\n            )\n\n\
+      \        self.M = M\n        self.k = int(math.log2(M))\n\n        self.k_i\
+      \ = (self.k + 1) // 2\n        self.k_q = self.k // 2\n\n        self.m_i =\
+      \ 1 << self.k_i\n        self.m_q = 1 << self.k_q\n\n        self.norm = math.sqrt(\n\
+      \            (self.m_i**2 + self.m_q**2 - 2) / 3.0\n        )\n\n    def work(self,\
+      \ input_items, output_items):\n        symbols_in = input_items[0]\n       \
+      \ indices_out = output_items[0]\n\n        for n, received_symbol in enumerate(symbols_in):\n\
+      \            # Retorno a los niveles PAM no normalizados.\n            received_i\
+      \ = (\n                float(received_symbol.real) * self.norm\n           \
+      \ )\n\n            received_q = (\n                float(received_symbol.imag)\
+      \ * self.norm\n            )\n\n            # Decisi\xF3n independiente por\
+      \ m\xEDnima distancia.\n            gray_i = self._nearest_pam_position(\n \
+      \               received_i,\n                self.m_i,\n            )\n\n  \
+      \          gray_q = self._nearest_pam_position(\n                received_q,\n\
+      \                self.m_q,\n            )\n\n            # Conversi\xF3n Gray\
+      \ -> binario.\n            binary_i = self._gray_to_binary(gray_i)\n       \
+      \     binary_q = self._gray_to_binary(gray_q)\n\n            # Recomposici\xF3\
+      n de los k bits originales.\n            symbol_index = (\n                (binary_i\
+      \ << self.k_q)\n                | binary_q\n            )\n\n            indices_out[n]\
+      \ = np.uint8(symbol_index)\n\n        return len(symbols_in)"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: "('M-QAM Demapper Rectangular Gray', 'blk', [('M', '16')], [('0', 'complex',\
+      \ 1)], [('0', 'byte', 1)], 'Demapper M-QAM rectangular con decisi\xF3n dura.',\
+      \ ['M'])"
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1768, 368.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_5
+  id: epy_block
+  parameters:
+    M: M
+    _source_code: "import math\n\nimport numpy as np\nfrom gnuradio import gr\n\n\n\
+      class blk(gr.basic_block):\n    \"\"\"\n    Sincronizador de trama M-QAM mediante\
+      \ correlaci\xF3n normalizada.\n\n    Entrada:\n        complex64, una muestra\
+      \ compleja por s\xEDmbolo.\n\n    Salida:\n        complex64, \xFAnicamente\
+      \ los s\xEDmbolos de datos,\n        sin incluir el pre\xE1mbulo.\n\n    Funciones:\n\
+      \        1. Genera localmente el pre\xE1mbulo PN conocido.\n        2. Acumula\
+      \ los s\xEDmbolos recibidos.\n        3. Busca el pre\xE1mbulo mediante correlaci\xF3\
+      n normalizada.\n        4. Estima una ganancia compleja del canal.\n       \
+      \ 5. Corrige fase y amplitud.\n        6. Elimina el pre\xE1mbulo.\n       \
+      \ 7. Entrega data_symbols s\xEDmbolos de la trama.\n\n    Este bloque incluye\
+      \ mensajes de diagn\xF3stico para verificar:\n        - cu\xE1ntos s\xEDmbolos\
+      \ llegan;\n        - cu\xE1nto falta para completar una trama;\n        - la\
+      \ m\xE1xima correlaci\xF3n encontrada;\n        - la posici\xF3n del pre\xE1\
+      mbulo;\n        - la fase y ganancia estimadas.\n    \"\"\"\n\n    VALID_M =\
+      \ (8, 16, 32, 64, 128, 256)\n\n    def __init__(\n        self,\n        M=16,\n\
+      \        preamble_len=64,\n        data_symbols=848,\n        seed=44257,\n\
+      \        threshold=0.80,\n        correct_phase=True,\n        correct_gain=True,\n\
+      \        debug=True\n    ):\n        gr.basic_block.__init__(\n            self,\n\
+      \            name=\"M-QAM Frame Synchronizer\",\n            in_sig=[np.complex64],\n\
+      \            out_sig=[np.complex64],\n        )\n\n        self.M = int(M)\n\
+      \        self.preamble_len = int(preamble_len)\n        self.data_symbols =\
+      \ int(data_symbols)\n        self.seed = int(seed)\n        self.threshold =\
+      \ float(threshold)\n\n        self.correct_phase = bool(correct_phase)\n   \
+      \     self.correct_gain = bool(correct_gain)\n        self.debug = bool(debug)\n\
+      \n        self._validate_parameters()\n\n        self.bits_per_symbol = int(math.log2(self.M))\n\
+      \n        preamble_indices = self._generate_preamble_indices(\n            M=self.M,\n\
+      \            preamble_len=self.preamble_len,\n            seed=self.seed,\n\
+      \        )\n\n        self.reference_preamble = self._map_indices(\n       \
+      \     preamble_indices\n        )\n\n        self.reference_energy = float(\n\
+      \            np.vdot(\n                self.reference_preamble,\n          \
+      \      self.reference_preamble,\n            ).real\n        )\n\n        self.input_buffer\
+      \ = np.empty(\n            0,\n            dtype=np.complex64,\n        )\n\n\
+      \        self.output_buffer = np.empty(\n            0,\n            dtype=np.complex64,\n\
+      \        )\n\n        self.frames_detected = 0\n        self.work_calls = 0\n\
+      \        self.last_reported_buffer_size = -1\n\n        if self.debug:\n   \
+      \         print()\n            print(\"=\" * 62)\n            print(\"M-QAM\
+      \ FRAME SYNCHRONIZER INICIALIZADO\")\n            print(\"=\" * 62)\n      \
+      \      print(f\"M-QAM                  : {self.M}\")\n            print(f\"\
+      Bits por s\xEDmbolo       : {self.bits_per_symbol}\")\n            print(f\"\
+      Longitud pre\xE1mbulo     : {self.preamble_len}\")\n            print(f\"S\xED\
+      mbolos de datos      : {self.data_symbols}\")\n            print(\n        \
+      \        f\"S\xEDmbolos requeridos     : \"\n                f\"{self.preamble_len\
+      \ + self.data_symbols}\"\n            )\n            print(f\"Umbral de correlaci\xF3\
+      n  : {self.threshold:.3f}\")\n            print(f\"Semilla PN             :\
+      \ {self.seed}\")\n            print(f\"Correcci\xF3n de fase     : {self.correct_phase}\"\
+      )\n            print(f\"Correcci\xF3n de ganancia : {self.correct_gain}\")\n\
+      \            print(\"=\" * 62)\n            print()\n\n    def _validate_parameters(self):\n\
+      \        if self.M not in self.VALID_M:\n            raise ValueError(\n   \
+      \             f\"M={self.M} no v\xE1lido. \"\n                f\"Use uno de\
+      \ {self.VALID_M}.\"\n            )\n\n        if self.preamble_len <= 0:\n \
+      \           raise ValueError(\n                \"preamble_len debe ser mayor\
+      \ que cero.\"\n            )\n\n        if self.data_symbols <= 0:\n       \
+      \     raise ValueError(\n                \"data_symbols debe ser mayor que cero.\"\
+      \n            )\n\n        if not 0.0 < self.threshold <= 1.0:\n           \
+      \ raise ValueError(\n                \"threshold debe estar en el intervalo\
+      \ (0, 1].\"\n            )\n\n    @staticmethod\n    def _next_lfsr_bit(state):\n\
+      \        \"\"\"\n        Genera un bit utilizando un LFSR de 16 bits.\n\n  \
+      \      Polinomio implementado mediante taps:\n            x^16 + x^14 + x^13\
+      \ + x^11 + 1\n        \"\"\"\n\n        feedback = (\n            (state >>\
+      \ 0)\n            ^ (state >> 2)\n            ^ (state >> 3)\n            ^\
+      \ (state >> 5)\n        ) & 0x01\n\n        state = (\n            (state >>\
+      \ 1)\n            | (feedback << 15)\n        ) & 0xFFFF\n\n        output_bit\
+      \ = state & 0x01\n\n        return state, output_bit\n\n    @classmethod\n \
+      \   def _generate_preamble_indices(\n        cls,\n        M,\n        preamble_len,\n\
+      \        seed\n    ):\n        \"\"\"\n        Genera los \xEDndices M-QAM del\
+      \ pre\xE1mbulo PN.\n        \"\"\"\n\n        bits_per_symbol = int(math.log2(M))\n\
+      \n        state = int(seed) & 0xFFFF\n\n        if state == 0:\n           \
+      \ state = 0xACE1\n\n        preamble = np.zeros(\n            preamble_len,\n\
+      \            dtype=np.uint8,\n        )\n\n        for symbol_number in range(preamble_len):\n\
+      \            symbol_index = 0\n\n            for bit_position in range(bits_per_symbol):\n\
+      \                state, bit = cls._next_lfsr_bit(state)\n\n                symbol_index\
+      \ |= (\n                    int(bit) << bit_position\n                )\n\n\
+      \            preamble[symbol_number] = np.uint8(\n                symbol_index\
+      \ % M\n            )\n\n        return preamble\n\n    @staticmethod\n    def\
+      \ _binary_to_gray(value):\n        \"\"\"\n        Convierte un \xEDndice binario\
+      \ a Gray.\n        \"\"\"\n\n        value = int(value)\n        return value\
+      \ ^ (value >> 1)\n\n    def _map_indices(self, indices):\n        \"\"\"\n \
+      \       Mapea \xEDndices enteros a s\xEDmbolos M-QAM rectangulares\n       \
+      \ con codificaci\xF3n Gray separable en I y Q.\n        \"\"\"\n\n        k\
+      \ = self.bits_per_symbol\n\n        k_i = (k + 1) // 2\n        k_q = k // 2\n\
+      \n        m_i = 1 << k_i\n        m_q = 1 << k_q\n\n        q_mask = m_q - 1\n\
+      \n        normalization = math.sqrt(\n            (m_i**2 + m_q**2 - 2) / 3.0\n\
+      \        )\n\n        symbols = np.zeros(\n            len(indices),\n     \
+      \       dtype=np.complex64,\n        )\n\n        for number, symbol_index in\
+      \ enumerate(indices):\n            index = int(symbol_index)\n\n           \
+      \ binary_i = index >> k_q\n            binary_q = index & q_mask\n\n       \
+      \     gray_i = self._binary_to_gray(binary_i)\n            gray_q = self._binary_to_gray(binary_q)\n\
+      \n            level_i = 2 * gray_i - (m_i - 1)\n            level_q = 2 * gray_q\
+      \ - (m_q - 1)\n\n            symbols[number] = np.complex64(\n             \
+      \   complex(level_i, level_q)\n                / normalization\n           \
+      \ )\n\n        return symbols\n\n    def _normalized_correlation(self, window):\n\
+      \        \"\"\"\n        Calcula la correlaci\xF3n normalizada entre el pre\xE1\
+      mbulo\n        local y una ventana del flujo recibido.\n\n        Retorna:\n\
+      \            score:\n                magnitud normalizada entre 0 y 1.\n\n \
+      \           correlation:\n                correlaci\xF3n compleja no normalizada.\n\
+      \        \"\"\"\n\n        window_energy = float(\n            np.vdot(window,\
+      \ window).real\n        )\n\n        if window_energy <= 1e-15:\n          \
+      \  return 0.0, 0.0j\n\n        correlation = np.vdot(\n            self.reference_preamble,\n\
+      \            window,\n        )\n\n        denominator = math.sqrt(\n      \
+      \      self.reference_energy\n            * window_energy\n        )\n\n   \
+      \     if denominator <= 0.0:\n            return 0.0, correlation\n\n      \
+      \  score = abs(correlation) / denominator\n\n        return float(score), correlation\n\
+      \n    def _search_frame(self):\n        \"\"\"\n        Busca una trama completa\
+      \ dentro del buffer acumulado.\n        \"\"\"\n\n        required_length =\
+      \ (\n            self.preamble_len\n            + self.data_symbols\n      \
+      \  )\n\n        current_length = len(self.input_buffer)\n\n        if (\n  \
+      \          self.debug\n            and current_length != self.last_reported_buffer_size\n\
+      \        ):\n            print(\n                \"[SYNC] Estado del buffer:\
+      \ \"\n                f\"recibidos={current_length}, \"\n                f\"\
+      requeridos={required_length}\"\n            )\n\n            self.last_reported_buffer_size\
+      \ = current_length\n\n        if current_length < required_length:\n       \
+      \     if self.debug:\n                missing = required_length - current_length\n\
+      \n                print(\n                    \"[SYNC] Trama a\xFAn incompleta:\
+      \ \"\n                    f\"faltan={missing} s\xEDmbolos\"\n              \
+      \  )\n\n            return False\n\n        maximum_start = (\n            current_length\n\
+      \            - required_length\n        )\n\n        best_score = 0.0\n    \
+      \    best_start = -1\n        best_correlation = 0.0j\n\n        for start in\
+      \ range(maximum_start + 1):\n            end = start + self.preamble_len\n\n\
+      \            window = self.input_buffer[start:end]\n\n            score, correlation\
+      \ = (\n                self._normalized_correlation(window)\n            )\n\
+      \n            if score > best_score:\n                best_score = score\n \
+      \               best_start = start\n                best_correlation = correlation\n\
+      \n            if score >= self.threshold:\n                best_score = score\n\
+      \                best_start = start\n                best_correlation = correlation\n\
+      \                break\n\n        if self.debug:\n            print(\n     \
+      \           \"[SYNC] Resultado de b\xFAsqueda: \"\n                f\"mejor_score={best_score:.6f},\
+      \ \"\n                f\"mejor_inicio={best_start}, \"\n                f\"\
+      umbral={self.threshold:.3f}, \"\n                f\"posiciones_evaluadas={maximum_start\
+      \ + 1}\"\n            )\n\n        if best_start < 0 or best_score < self.threshold:\n\
+      \            if self.debug:\n                print(\n                    \"\
+      [SYNC] Pre\xE1mbulo no detectado. \"\n                    \"Se conservar\xE1\
+      \ el tramo final del buffer.\"\n                )\n\n            maximum_retained\
+      \ = (\n                required_length - 1\n            )\n\n            if\
+      \ len(self.input_buffer) > maximum_retained:\n                discarded = (\n\
+      \                    len(self.input_buffer)\n                    - maximum_retained\n\
+      \                )\n\n                self.input_buffer = np.array(\n      \
+      \              self.input_buffer[-maximum_retained:],\n                    dtype=np.complex64,\n\
+      \                    copy=True,\n                )\n\n                if self.debug:\n\
+      \                    print(\n                        \"[SYNC] S\xEDmbolos descartados:\
+      \ \"\n                        f\"{discarded}; \"\n                        f\"\
+      retenidos={len(self.input_buffer)}\"\n                    )\n\n            return\
+      \ False\n\n        preamble_start = best_start\n\n        preamble_end = (\n\
+      \            preamble_start\n            + self.preamble_len\n        )\n\n\
+      \        payload_start = preamble_end\n\n        payload_end = (\n         \
+      \   payload_start\n            + self.data_symbols\n        )\n\n        received_preamble\
+      \ = np.array(\n            self.input_buffer[\n                preamble_start:preamble_end\n\
+      \            ],\n            dtype=np.complex64,\n            copy=True,\n \
+      \       )\n\n        payload = np.array(\n            self.input_buffer[\n \
+      \               payload_start:payload_end\n            ],\n            dtype=np.complex64,\n\
+      \            copy=True,\n        )\n\n        channel_numerator = np.vdot(\n\
+      \            self.reference_preamble,\n            received_preamble,\n    \
+      \    )\n\n        if self.reference_energy > 1e-15:\n            complex_channel_gain\
+      \ = (\n                channel_numerator\n                / self.reference_energy\n\
+      \            )\n        else:\n            complex_channel_gain = 1.0 + 0.0j\n\
+      \n        estimated_gain = abs(\n            complex_channel_gain\n        )\n\
+      \n        estimated_phase = math.atan2(\n            complex_channel_gain.imag,\n\
+      \            complex_channel_gain.real,\n        )\n\n        if self.correct_phase\
+      \ and self.correct_gain:\n            if abs(complex_channel_gain) > 1e-12:\n\
+      \                payload /= np.complex64(\n                    complex_channel_gain\n\
+      \                )\n\n        elif self.correct_phase:\n            phase_factor\
+      \ = complex(\n                math.cos(estimated_phase),\n                math.sin(estimated_phase),\n\
+      \            )\n\n            payload *= np.complex64(\n                np.conj(phase_factor)\n\
+      \            )\n\n        elif self.correct_gain:\n            if estimated_gain\
+      \ > 1e-12:\n                payload /= np.float32(\n                    estimated_gain\n\
+      \                )\n\n        self.output_buffer = payload\n\n        remaining_input\
+      \ = self.input_buffer[\n            payload_end:\n        ]\n\n        self.input_buffer\
+      \ = np.array(\n            remaining_input,\n            dtype=np.complex64,\n\
+      \            copy=True,\n        )\n\n        self.frames_detected += 1\n\n\
+      \        if self.debug:\n            estimated_phase_degrees = math.degrees(\n\
+      \                estimated_phase\n            )\n\n            print()\n   \
+      \         print(\"=\" * 62)\n            print(\"TRAMA M-QAM DETECTADA\")\n\
+      \            print(\"=\" * 62)\n            print(\n                f\"N\xFA\
+      mero de trama         : \"\n                f\"{self.frames_detected}\"\n  \
+      \          )\n            print(\n                f\"Inicio del pre\xE1mbulo\
+      \    : \"\n                f\"{preamble_start}\"\n            )\n          \
+      \  print(\n                f\"Fin del pre\xE1mbulo       : \"\n            \
+      \    f\"{preamble_end - 1}\"\n            )\n            print(\n          \
+      \      f\"Inicio de datos         : \"\n                f\"{payload_start}\"\
+      \n            )\n            print(\n                f\"Fin de datos       \
+      \     : \"\n                f\"{payload_end - 1}\"\n            )\n        \
+      \    print(\n                f\"Correlaci\xF3n normalizada : \"\n          \
+      \      f\"{best_score:.6f}\"\n            )\n            print(\n          \
+      \      f\"Ganancia estimada       : \"\n                f\"{estimated_gain:.6f}\"\
+      \n            )\n            print(\n                f\"Fase estimada      \
+      \     : \"\n                f\"{estimated_phase_degrees:.3f} grados\"\n    \
+      \        )\n            print(\n                f\"S\xEDmbolos entregados  \
+      \   : \"\n                f\"{len(payload)}\"\n            )\n            print(\n\
+      \                f\"S\xEDmbolos remanentes     : \"\n                f\"{len(self.input_buffer)}\"\
+      \n            )\n            print(\"=\" * 62)\n            print()\n\n    \
+      \    return True\n\n    def forecast(self, noutput_items, ninputs):\n      \
+      \  \"\"\"\n        Indica al scheduler cu\xE1nta entrada se necesita.\n\n  \
+      \      Si existe una trama pendiente de entregar, no se requiere\n        nueva\
+      \ entrada. En caso contrario se solicita al menos un\n        s\xEDmbolo.\n\
+      \        \"\"\"\n\n        if len(self.output_buffer) > 0:\n            return\
+      \ [0]\n\n        return [1]\n\n    def general_work(self, input_items, output_items):\n\
+      \        symbols_in = input_items[0]\n        symbols_out = output_items[0]\n\
+      \n        self.work_calls += 1\n\n        if len(symbols_in) > 0:\n        \
+      \    new_symbols = np.asarray(\n                symbols_in,\n              \
+      \  dtype=np.complex64,\n            )\n\n            self.input_buffer = np.concatenate(\n\
+      \                (\n                    self.input_buffer,\n               \
+      \     new_symbols,\n                )\n            )\n\n            self.consume(\n\
+      \                0,\n                len(symbols_in),\n            )\n\n   \
+      \         if self.debug:\n                print(\n                    \"[SYNC]\
+      \ Nueva entrada: \"\n                    f\"{len(symbols_in)} s\xEDmbolos; \"\
+      \n                    f\"buffer acumulado=\"\n                    f\"{len(self.input_buffer)};\
+      \ \"\n                    f\"llamada={self.work_calls}\"\n                )\n\
+      \n        if len(self.output_buffer) == 0:\n            self._search_frame()\n\
+      \n        amount = min(\n            len(symbols_out),\n            len(self.output_buffer),\n\
+      \        )\n\n        if amount > 0:\n            symbols_out[:amount] = (\n\
+      \                self.output_buffer[:amount]\n            )\n\n            self.output_buffer\
+      \ = np.array(\n                self.output_buffer[amount:],\n              \
+      \  dtype=np.complex64,\n                copy=True,\n            )\n\n      \
+      \      if self.debug:\n                print(\n                    \"[SYNC]\
+      \ Salida producida: \"\n                    f\"{amount} s\xEDmbolos; \"\n  \
+      \                  f\"pendientes=\"\n                    f\"{len(self.output_buffer)}\"\
+      \n                )\n\n        return amount"
+    affinity: ''
+    alias: ''
+    comment: ''
+    correct_gain: 'True'
+    correct_phase: 'True'
+    data_symbols: data_frame_symbols
+    debug: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    preamble_len: preamble_len
+    seed: preamble_seed
+    threshold: corr_threshold
+  states:
+    _io_cache: "('M-QAM Frame Synchronizer', 'blk', [('M', '16'), ('preamble_len',\
+      \ '64'), ('data_symbols', '848'), ('seed', '44257'), ('threshold', '0.8'), ('correct_phase',\
+      \ 'True'), ('correct_gain', 'True'), ('debug', 'True')], [('0', 'complex', 1)],\
+      \ [('0', 'complex', 1)], '\\n    Sincronizador de trama M-QAM mediante correlaci\xF3\
+      n normalizada.\\n\\n    Entrada:\\n        complex64, una muestra compleja por\
+      \ s\xEDmbolo.\\n\\n    Salida:\\n        complex64, \xFAnicamente los s\xED\
+      mbolos de datos,\\n        sin incluir el pre\xE1mbulo.\\n\\n    Funciones:\\\
+      n        1. Genera localmente el pre\xE1mbulo PN conocido.\\n        2. Acumula\
+      \ los s\xEDmbolos recibidos.\\n        3. Busca el pre\xE1mbulo mediante correlaci\xF3\
+      n normalizada.\\n        4. Estima una ganancia compleja del canal.\\n     \
+      \   5. Corrige fase y amplitud.\\n        6. Elimina el pre\xE1mbulo.\\n   \
+      \     7. Entrega data_symbols s\xEDmbolos de la trama.\\n\\n    Este bloque\
+      \ incluye mensajes de diagn\xF3stico para verificar:\\n        - cu\xE1ntos\
+      \ s\xEDmbolos llegan;\\n        - cu\xE1nto falta para completar una trama;\\\
+      n        - la m\xE1xima correlaci\xF3n encontrada;\\n        - la posici\xF3\
+      n del pre\xE1mbulo;\\n        - la fase y ganancia estimadas.\\n    ', ['M',\
+      \ 'correct_gain', 'correct_phase', 'data_symbols', 'debug', 'preamble_len',\
+      \ 'seed', 'threshold'])"
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1520, 312.0]
+    rotation: 0
+    state: enabled
+- name: fir_filter_xxx_0
+  id: fir_filter_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    decim: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_delay: '0'
+    taps: rrc_taps_rx
+    type: ccf
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [960, 408.0]
+    rotation: 0
+    state: enabled
+- name: freq_xlating_fir_filter_xxx_0
+  id: freq_xlating_fir_filter_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    center_freq: fine_freq
+    comment: ''
+    decim: channel_decim
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_rate: rf_samp_rate
+    taps: channel_taps
+    type: ccc
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [384, 392.0]
+    rotation: 0
+    state: enabled
+- name: import_0
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: import math
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1464, 24.0]
+    rotation: 0
+    state: enabled
+- name: import_1
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: from gnuradio.filter import firdes
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1464, 80.0]
+    rotation: 0
+    state: enabled
+- name: import_2
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: from gnuradio.fft import window
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1464, 144.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_const_sink_x_0
+  id: qtgui_const_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    grid: 'True'
+    gui_hint: 0,1,1,1
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    marker1: '0'
+    marker10: '0'
+    marker2: '0'
+    marker3: '0'
+    marker4: '0'
+    marker5: '0'
+    marker6: '0'
+    marker7: '0'
+    marker8: '0'
+    marker9: '0'
+    name: "\"Constelaci\xF3n RX Muestreada\""
+    nconnections: '1'
+    size: '256'
+    style1: '0'
+    style10: '0'
+    style2: '0'
+    style3: '0'
+    style4: '0'
+    style5: '0'
+    style6: '0'
+    style7: '0'
+    style8: '0'
+    style9: '0'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    xmax: '2'
+    xmin: '-2'
+    ymax: '2'
+    ymin: '-2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1544, 648.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    average: '0.05'
+    axislabels: 'True'
+    bw: rf_samp_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'False'
+    fc: freq
+    fftsize: '4096'
+    freqhalf: 'True'
+    grid: 'True'
+    gui_hint: ''
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '"Espectro RF recibido"'
+    nconnections: '1'
+    norm_window: 'False'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    ymax: '0'
+    ymin: '-120'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [208, 552.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_1
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    average: '0.2'
+    axislabels: 'True'
+    bw: samp_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'False'
+    fc: '0'
+    fftsize: '1024'
+    freqhalf: 'False'
+    grid: 'True'
+    gui_hint: 2,1,1,1
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: "\"Espectro RX despu\xE9s del filtro adaptado\""
+    nconnections: '1'
+    norm_window: 'False'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    ymax: '10'
+    ymin: '-120'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1240, 560.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_1
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: 1,1,1,1
+    label1: RX - Componente I
+    label10: Signal 10
+    label2: RX - Componente Q
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: "\"Se\xF1al temporal RX despu\xE9s del filtro adaptado\""
+    nconnections: '1'
+    size: '1024'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '2'
+    ymin: '-2'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1240, 664.0]
+    rotation: 0
+    state: enabled
+- name: rational_resampler_xxx_0
+  id: rational_resampler_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    decim: rx_resamp_decim
+    fbw: '0'
+    interp: rx_resamp_interp
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    taps: '[]'
+    type: ccc
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [768, 392.0]
+    rotation: 0
+    state: enabled
+- name: soapy_rtlsdr_source_0
+  id: soapy_rtlsdr_source
+  parameters:
+    affinity: ''
+    agc: 'False'
+    alias: ''
+    bias: 'False'
+    bufflen: '16384'
+    center_freq: freq
+    comment: ''
+    dev_args: ''
+    freq_correction: '0'
+    gain: '40'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_rate: rf_samp_rate
+    type: fc32
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [0, 392.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [analog_agc_xx_0, '0', rational_resampler_xxx_0, '0']
+- [blocks_head_0, '0', blocks_file_sink_1, '0']
+- [blocks_head_2, '0', blocks_file_sink_0, '0']
+- [blocks_repack_bits_bb_1, '0', blocks_head_0, '0']
+- [digital_costas_loop_cc_0, '0', epy_block_5, '0']
+- [digital_costas_loop_cc_0, '0', qtgui_const_sink_x_0, '0']
+- [digital_symbol_sync_xx_0, '0', digital_costas_loop_cc_0, '0']
+- [epy_block_1, '0', blocks_head_2, '0']
+- [epy_block_1, '0', blocks_repack_bits_bb_1, '0']
+- [epy_block_5, '0', epy_block_1, '0']
+- [fir_filter_xxx_0, '0', digital_symbol_sync_xx_0, '0']
+- [fir_filter_xxx_0, '0', qtgui_freq_sink_x_1, '0']
+- [fir_filter_xxx_0, '0', qtgui_time_sink_x_1, '0']
+- [freq_xlating_fir_filter_xxx_0, '0', analog_agc_xx_0, '0']
+- [rational_resampler_xxx_0, '0', fir_filter_xxx_0, '0']
+- [soapy_rtlsdr_source_0, '0', freq_xlating_fir_filter_xxx_0, '0']
+- [soapy_rtlsdr_source_0, '0', qtgui_freq_sink_x_0, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0

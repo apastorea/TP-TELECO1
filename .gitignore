@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# GNU Radio temporales
+*.cfile
+
+# Archivos de prueba
+*.ts
+*.bin
+
+# Carpetas temporales
+received_files/
+
+# Windows
+Thumbs.db
+desktop.ini

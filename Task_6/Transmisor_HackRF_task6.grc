@@ -1,0 +1,1138 @@
+options:
+  parameters:
+    author: Aldo Pastore
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: task6_mqam_sdr_tx
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Task 6 - M-QAM SDR TX - HackRF
+    window_size: (1600,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 16.0]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: M
+  id: variable_qtgui_chooser
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: Orden M-QAM
+    label0: '0'
+    label1: '1'
+    label2: '2'
+    label3: '3'
+    label4: '4'
+    labels: '["8-QAM", "16-QAM", "32-QAM", "64-QAM", "128-QAM", "256-QAM"]'
+    num_opts: '0'
+    option0: '8'
+    option1: '16'
+    option2: '32'
+    option3: '64'
+    option4: '128'
+    options: '[8, 16, 32, 64, 128, 256]'
+    orient: Qt.QVBoxLayout
+    type: int
+    value: '16'
+    widget: combo_box
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [968, 24.0]
+    rotation: 0
+    state: enabled
+- name: bits_per_symbol
+  id: variable
+  parameters:
+    comment: ''
+    value: int(math.log2(M))
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [296, 16.0]
+    rotation: 0
+    state: enabled
+- name: data_frame_symbols
+  id: variable
+  parameters:
+    comment: ''
+    value: "(\n    frame_bytes * 8\n    + bits_per_symbol\n    - 1\n) // bits_per_symbol"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [368, 120.0]
+    rotation: 0
+    state: enabled
+- name: file_len
+  id: variable
+  parameters:
+    comment: ''
+    value: '420'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [416, 16.0]
+    rotation: 0
+    state: enabled
+- name: frame_bytes
+  id: variable
+  parameters:
+    comment: ''
+    value: header_len + payload_len
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1176, 112.0]
+    rotation: 0
+    state: enabled
+- name: frame_symbols
+  id: variable
+  parameters:
+    comment: ''
+    value: "preamble_len + (\n    (frame_bytes * 8 + bits_per_symbol - 1)\n    //\
+      \ bits_per_symbol\n)"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1176, 208.0]
+    rotation: 0
+    state: enabled
+- name: freq
+  id: variable
+  parameters:
+    comment: ''
+    value: 915e6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [760, 120.0]
+    rotation: 0
+    state: enabled
+- name: header_len
+  id: variable
+  parameters:
+    comment: ''
+    value: '4'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1496, 24.0]
+    rotation: 0
+    state: enabled
+- name: payload_len
+  id: variable
+  parameters:
+    comment: ''
+    value: file_len
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1384, 24.0]
+    rotation: 0
+    state: enabled
+- name: preamble_len
+  id: variable
+  parameters:
+    comment: ''
+    value: '64'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [520, 120.0]
+    rotation: 0
+    state: enabled
+- name: preamble_seed
+  id: variable
+  parameters:
+    comment: ''
+    value: '44257'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1296, 112.0]
+    rotation: 0
+    state: enabled
+- name: resamp_decim
+  id: variable
+  parameters:
+    comment: ''
+    value: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1416, 112.0]
+    rotation: 0
+    state: enabled
+- name: resamp_interp
+  id: variable
+  parameters:
+    comment: ''
+    value: '10'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1176, 24.0]
+    rotation: 0
+    state: enabled
+- name: rf_samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: 2e6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1304, 208.0]
+    rotation: 0
+    state: enabled
+- name: rolloff
+  id: variable
+  parameters:
+    comment: ''
+    value: '0.35'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [672, 16.0]
+    rotation: 0
+    state: enabled
+- name: rrc_taps_tx
+  id: variable
+  parameters:
+    comment: ''
+    value: "firdes.root_raised_cosine(\n    sps,\n    samp_rate,\n    symbol_rate,\n\
+      \    rolloff,\n    span_symbols * sps + 1\n)"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [192, 120.0]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: symbol_rate * sps
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [200, 12]
+    rotation: 0
+    state: enabled
+- name: span_symbols
+  id: variable
+  parameters:
+    comment: ''
+    value: '11'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [752, 16.0]
+    rotation: 0
+    state: enabled
+- name: sps
+  id: variable
+  parameters:
+    comment: ''
+    value: '8'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [600, 16.0]
+    rotation: 0
+    state: enabled
+- name: symbol_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: 25e3
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [496, 16.0]
+    rotation: 0
+    state: enabled
+- name: tail_bytes
+  id: variable
+  parameters:
+    comment: ''
+    value: '16'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1528, 112.0]
+    rotation: 0
+    state: enabled
+- name: total_tx_symbols
+  id: variable
+  parameters:
+    comment: ''
+    value: "(\n    preamble_len\n    + data_frame_symbols\n)"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [632, 120.0]
+    rotation: 0
+    state: enabled
+- name: tx_scale
+  id: variable
+  parameters:
+    comment: ''
+    value: '0.20'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1288, 24.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_0_0
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: ''
+    file: C:\Users\aldop\OneDrive\Documentos\UCA\2026\Teleco 1\TPF\task6_m_qam_2\tx_symbols.bin
+    type: byte
+    unbuffered: 'False'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [976, 576.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_2
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: ''
+    file: C:\Users\aldop\OneDrive\Documentos\UCA\2026\Teleco 1\TPF\task6_m_qam_2\framed_bytes_test.bin
+    type: byte
+    unbuffered: 'False'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [752, 664.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_3
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: ''
+    file: C:\Users\aldop\OneDrive\Documentos\UCA\2026\Teleco 1\TPF\task6_m_qam_2\tx_frame_with_preamble.bin
+    type: byte
+    unbuffered: 'False'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1232, 344.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_source_0
+  id: blocks_file_source
+  parameters:
+    affinity: ''
+    alias: ''
+    begin_tag: pmt.PMT_NIL
+    comment: ''
+    file: C:\Users\aldop\OneDrive\Documentos\UCA\2026\Teleco 1\TPF\task6_m_qam_2\task6_test_420.bin
+    length: '0'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    repeat: 'False'
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [0, 408.0]
+    rotation: 0
+    state: enabled
+- name: blocks_head_1
+  id: blocks_head
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: data_frame_symbols
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [816, 592.0]
+    rotation: 0
+    state: enabled
+- name: blocks_head_5
+  id: blocks_head
+  parameters:
+    affinity: ''
+    alias: head_payload_tx
+    comment: head_payload_tx
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: file_len
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [200, 440.0]
+    rotation: 0
+    state: enabled
+- name: blocks_head_6
+  id: blocks_head
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: frame_bytes
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [608, 584.0]
+    rotation: 0
+    state: enabled
+- name: blocks_head_7
+  id: blocks_head
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: total_tx_symbols
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1040, 440.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_const_vxx_0
+  id: blocks_multiply_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    const: tx_scale
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1896, 440.0]
+    rotation: 0
+    state: enabled
+- name: blocks_repack_bits_bb_0
+  id: blocks_repack_bits_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    align_output: 'False'
+    comment: 'Repack Bits TX
+
+      A verificar'
+    endianness: gr.GR_LSB_FIRST
+    k: '8'
+    l: bits_per_symbol
+    len_tag_key: '""'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [600, 432.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_0
+  id: epy_block
+  parameters:
+    M: M
+    _source_code: "\"\"\"\nMapper M-QAM rectangular con codificaci\xF3n Gray separable.\n\
+      \nEntrada:\n    uint8\n    Un \xEDndice binario por s\xEDmbolo:\n        u \u2208\
+      \ {0, ..., M-1}\n\nSalida:\n    complex64\n    Un punto normalizado de la constelaci\xF3\
+      n M-QAM.\n\nGeometr\xEDas:\n      8-QAM ->  4 x  2\n     16-QAM ->  4 x  4\n\
+      \     32-QAM ->  8 x  4\n     64-QAM ->  8 x  8\n    128-QAM -> 16 x  8\n  \
+      \  256-QAM -> 16 x 16\n\nOperaciones:\n    1. Divide los bits entre los ejes\
+      \ I y Q.\n    2. Convierte binario a Gray en cada eje.\n    3. Convierte cada\
+      \ \xEDndice Gray en un nivel PAM impar.\n    4. Normaliza la constelaci\xF3\
+      n a energ\xEDa media unitaria.\n\"\"\"\n\nimport math\n\nimport numpy as np\n\
+      from gnuradio import gr\n\n\nclass blk(gr.sync_block):\n    \"\"\"Mapper M-QAM\
+      \ rectangular con codificaci\xF3n Gray.\"\"\"\n\n    VALID_M = (8, 16, 32, 64,\
+      \ 128, 256)\n\n    def __init__(self, M=16):\n        gr.sync_block.__init__(\n\
+      \            self,\n            name=\"M-QAM Mapper Rectangular Gray\",\n  \
+      \          in_sig=[np.uint8],\n            out_sig=[np.complex64],\n       \
+      \ )\n\n        self.M = 16\n        self.k = 4\n        self.k_i = 2\n     \
+      \   self.k_q = 2\n        self.m_i = 4\n        self.m_q = 4\n        self.norm\
+      \ = math.sqrt(10.0)\n\n        self.set_M(M)\n\n    @staticmethod\n    def _binary_to_gray(value):\n\
+      \        \"\"\"\n        Convierte un entero binario a Gray.\n\n        g =\
+      \ b XOR (b >> 1)\n        \"\"\"\n        value = int(value)\n        return\
+      \ value ^ (value >> 1)\n\n    def set_M(self, M):\n        \"\"\"\n        Configura\
+      \ la geometr\xEDa y normalizaci\xF3n de la constelaci\xF3n.\n\n        El valor\
+      \ de M debe seleccionarse antes de iniciar el flowgraph.\n        \"\"\"\n \
+      \       M = int(M)\n\n        if M not in self.VALID_M:\n            raise ValueError(\n\
+      \                f\"M={M} no v\xE1lido. Use uno de {self.VALID_M}.\"\n     \
+      \       )\n\n        self.M = M\n        self.k = int(math.log2(M))\n\n    \
+      \    self.k_i = (self.k + 1) // 2\n        self.k_q = self.k // 2\n\n      \
+      \  self.m_i = 1 << self.k_i\n        self.m_q = 1 << self.k_q\n\n        self.norm\
+      \ = math.sqrt(\n            (self.m_i**2 + self.m_q**2 - 2) / 3.0\n        )\n\
+      \n    def work(self, input_items, output_items):\n        indices_in = input_items[0]\n\
+      \        symbols_out = output_items[0]\n\n        q_mask = self.m_q - 1\n\n\
+      \        for n, symbol_index in enumerate(indices_in):\n            u = int(symbol_index)\n\
+      \n            if u >= self.M:\n                u %= self.M\n\n            #\
+      \ Bits m\xE1s significativos para I.\n            binary_i = u >> self.k_q\n\
+      \n            # Bits menos significativos para Q.\n            binary_q = u\
+      \ & q_mask\n\n            # Mapeo Gray por eje.\n            gray_i = self._binary_to_gray(binary_i)\n\
+      \            gray_q = self._binary_to_gray(binary_q)\n\n            # Niveles\
+      \ PAM:\n            # A_L(p) = 2p - (L - 1)\n            level_i = 2 * gray_i\
+      \ - (self.m_i - 1)\n            level_q = 2 * gray_q - (self.m_q - 1)\n\n  \
+      \          symbol = complex(level_i, level_q) / self.norm\n            symbols_out[n]\
+      \ = np.complex64(symbol)\n\n        return len(indices_in)"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: "('M-QAM Mapper Rectangular Gray', 'blk', [('M', '16')], [('0', 'byte',\
+      \ 1)], [('0', 'complex', 1)], 'Mapper M-QAM rectangular con codificaci\xF3n\
+      \ Gray.', ['M'])"
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1224, 440.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_3
+  id: epy_block
+  parameters:
+    M: M
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\n\nclass blk(gr.basic_block):\n\
+      \    \"\"\"\n    Generador de trama M-QAM.\n\n    Salida:\n        cabecera\
+      \ + payload + cola de vaciado\n\n    Cabecera:\n        byte 0: 0xA5\n     \
+      \   byte 1: c\xF3digo del orden M\n        byte 2: longitud payload, byte alto\n\
+      \        byte 3: longitud payload, byte bajo\n\n    La cola no pertenece a la\
+      \ trama \xFAtil. Su funci\xF3n es mantener\n    activo el flujo el tiempo necesario\
+      \ para vaciar los filtros RRC.\n    \"\"\"\n\n    VALID_M = (8, 16, 32, 64,\
+      \ 128, 256)\n\n    def __init__(\n        self,\n        M=16,\n        payload_len=420,\n\
+      \        tail_bytes=16\n    ):\n        gr.basic_block.__init__(\n         \
+      \   self,\n            name=\"M-QAM Frame Generator\",\n            in_sig=[np.uint8],\n\
+      \            out_sig=[np.uint8],\n        )\n\n        self.M = int(M)\n   \
+      \     self.payload_len = int(payload_len)\n        self.tail_bytes = int(tail_bytes)\n\
+      \n        if self.M not in self.VALID_M:\n            raise ValueError(\n  \
+      \              f\"M={self.M} no v\xE1lido. Use {self.VALID_M}.\"\n         \
+      \   )\n\n        if not 0 <= self.payload_len <= 65535:\n            raise ValueError(\n\
+      \                \"payload_len debe estar entre 0 y 65535.\"\n            )\n\
+      \n        if self.tail_bytes < 0:\n            raise ValueError(\n         \
+      \       \"tail_bytes no puede ser negativo.\"\n            )\n\n        m_code\
+      \ = self.VALID_M.index(self.M)\n\n        self.header = np.array(\n        \
+      \    [\n                0xA5,\n                m_code,\n                (self.payload_len\
+      \ >> 8) & 0xFF,\n                self.payload_len & 0xFF,\n            ],\n\
+      \            dtype=np.uint8,\n        )\n\n        self.header_position = 0\n\
+      \        self.payload_consumed = 0\n        self.tail_produced = 0\n       \
+      \ self.finished = False\n\n        print()\n        print(\"=\" * 62)\n    \
+      \    print(\"GENERADOR DE TRAMA M-QAM INICIALIZADO\")\n        print(\"=\" *\
+      \ 62)\n        print(f\"M-QAM                  : {self.M}\")\n        print(f\"\
+      Cabecera               : {len(self.header)} bytes\")\n        print(f\"Payload\
+      \                : {self.payload_len} bytes\")\n        print(f\"Cola de vaciado\
+      \        : {self.tail_bytes} bytes\")\n        print(\n            f\"Salida\
+      \ total           : \"\n            f\"{len(self.header) + self.payload_len\
+      \ + self.tail_bytes} bytes\"\n        )\n        print(\"=\" * 62)\n       \
+      \ print()\n\n    def forecast(self, noutput_items, ninputs):\n        if self.finished:\n\
+      \            return [0]\n\n        if self.header_position < len(self.header):\n\
+      \            return [0]\n\n        if self.payload_consumed < self.payload_len:\n\
+      \            remaining_payload = (\n                self.payload_len - self.payload_consumed\n\
+      \            )\n\n            return [\n                min(\n             \
+      \       int(noutput_items),\n                    remaining_payload,\n      \
+      \          )\n            ]\n\n        # Durante la cola no se necesita entrada.\n\
+      \        return [0]\n\n    def general_work(self, input_items, output_items):\n\
+      \        payload_in = input_items[0]\n        frame_out = output_items[0]\n\n\
+      \        if self.finished:\n            return -1\n\n        produced = 0\n\
+      \        consumed = 0\n\n        # 1. Cabecera\n        while (\n          \
+      \  produced < len(frame_out)\n            and self.header_position < len(self.header)\n\
+      \        ):\n            frame_out[produced] = self.header[\n              \
+      \  self.header_position\n            ]\n\n            self.header_position +=\
+      \ 1\n            produced += 1\n\n        # 2. Payload\n        remaining_output\
+      \ = len(frame_out) - produced\n        remaining_payload = (\n            self.payload_len\
+      \ - self.payload_consumed\n        )\n\n        amount = min(\n            remaining_output,\n\
+      \            len(payload_in),\n            remaining_payload,\n        )\n\n\
+      \        if amount > 0:\n            frame_out[\n                produced:produced\
+      \ + amount\n            ] = payload_in[:amount]\n\n            produced += amount\n\
+      \            consumed += amount\n            self.payload_consumed += amount\n\
+      \n        if consumed > 0:\n            self.consume(0, consumed)\n\n      \
+      \  # 3. Cola de vaciado\n        remaining_output = len(frame_out) - produced\n\
+      \        remaining_tail = (\n            self.tail_bytes - self.tail_produced\n\
+      \        )\n\n        tail_amount = min(\n            remaining_output,\n  \
+      \          remaining_tail,\n        )\n\n        if (\n            self.payload_consumed\
+      \ >= self.payload_len\n            and tail_amount > 0\n        ):\n       \
+      \     frame_out[\n                produced:produced + tail_amount\n        \
+      \    ] = np.uint8(0)\n\n            produced += tail_amount\n            self.tail_produced\
+      \ += tail_amount\n\n        # 4. Finalizaci\xF3n\n        if (\n           \
+      \ self.header_position >= len(self.header)\n            and self.payload_consumed\
+      \ >= self.payload_len\n            and self.tail_produced >= self.tail_bytes\n\
+      \        ):\n            self.finished = True\n\n            print()\n     \
+      \       print(\"=\" * 62)\n            print(\"TRAMA TX COMPLETA GENERADA\"\
+      )\n            print(\"=\" * 62)\n            print(\n                f\"Cabecera\
+      \ + payload     : \"\n                f\"{len(self.header) + self.payload_len}\
+      \ bytes\"\n            )\n            print(\n                f\"Cola agregada\
+      \          : \"\n                f\"{self.tail_produced} bytes\"\n         \
+      \   )\n            print(\n                f\"Total generado         : \"\n\
+      \                f\"{len(self.header) + self.payload_len + self.tail_produced}\
+      \ bytes\"\n            )\n            print(\"=\" * 62)\n            print()\n\
+      \n        return produced"
+    affinity: ''
+    alias: M-QAM Frame Generator
+    comment: 'M-QAM Frame Generator
+
+      cabecera + payload'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    payload_len: file_len
+    tail_bytes: tail_bytes
+  states:
+    _io_cache: "('M-QAM Frame Generator', 'blk', [('M', '16'), ('payload_len', '420'),\
+      \ ('tail_bytes', '16')], [('0', 'byte', 1)], [('0', 'byte', 1)], '\\n    Generador\
+      \ de trama M-QAM.\\n\\n    Salida:\\n        cabecera + payload + cola de vaciado\\\
+      n\\n    Cabecera:\\n        byte 0: 0xA5\\n        byte 1: c\xF3digo del orden\
+      \ M\\n        byte 2: longitud payload, byte alto\\n        byte 3: longitud\
+      \ payload, byte bajo\\n\\n    La cola no pertenece a la trama \xFAtil. Su funci\xF3\
+      n es mantener\\n    activo el flujo el tiempo necesario para vaciar los filtros\
+      \ RRC.\\n    ', ['M', 'payload_len', 'tail_bytes'])"
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [368, 424.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_4
+  id: epy_block
+  parameters:
+    M: M
+    _source_code: "import math\n\nimport numpy as np\nfrom gnuradio import gr\n\n\n\
+      class blk(gr.basic_block):\n    \"\"\"\n    Inserta un pre\xE1mbulo pseudoaleatorio\
+      \ antes de los s\xEDmbolos de datos.\n\n    Entrada:\n        uint8: \xEDndices\
+      \ M-QAM de los datos.\n\n    Salida:\n        uint8: pre\xE1mbulo PN seguido\
+      \ de los \xEDndices de datos.\n    \"\"\"\n\n    VALID_M = (8, 16, 32, 64, 128,\
+      \ 256)\n\n    def __init__(\n        self,\n        M=16,\n        preamble_len=64,\n\
+      \        seed=44257\n    ):\n        gr.basic_block.__init__(\n            self,\n\
+      \            name=\"M-QAM PN Preamble Inserter\",\n            in_sig=[np.uint8],\n\
+      \            out_sig=[np.uint8],\n        )\n\n        self.M = int(M)\n   \
+      \     self.preamble_len = int(preamble_len)\n        self.seed = int(seed)\n\
+      \n        if self.M not in self.VALID_M:\n            raise ValueError(\n  \
+      \              f\"M={self.M} no v\xE1lido. Use {self.VALID_M}.\"\n         \
+      \   )\n\n        if self.preamble_len <= 0:\n            raise ValueError(\n\
+      \                \"preamble_len debe ser mayor que cero.\"\n            )\n\n\
+      \        self.bits_per_symbol = int(math.log2(self.M))\n\n        self.preamble\
+      \ = self._generate_preamble_indices(\n            self.M,\n            self.preamble_len,\n\
+      \            self.seed,\n        )\n\n        self.preamble_position = 0\n\n\
+      \        print()\n        print(\"=\" * 62)\n        print(\"PRE\xC1MBULO PN\
+      \ M-QAM GENERADO\")\n        print(\"=\" * 62)\n        print(f\"M-QAM     \
+      \             : {self.M}\")\n        print(f\"Longitud del pre\xE1mbulo : {self.preamble_len}\"\
+      )\n        print(f\"Semilla                : {self.seed}\")\n        print(\n\
+      \            \"Primeros 16 s\xEDmbolos   : \"\n            f\"{self.preamble[:16].tolist()}\"\
+      \n        )\n        print(\"=\" * 62)\n        print()\n\n    @staticmethod\n\
+      \    def _next_lfsr_bit(state):\n        \"\"\"\n        LFSR de 16 bits.\n\n\
+      \        Polinomio:\n            x^16 + x^14 + x^13 + x^11 + 1\n        \"\"\
+      \"\n\n        feedback = (\n            (state >> 0)\n            ^ (state >>\
+      \ 2)\n            ^ (state >> 3)\n            ^ (state >> 5)\n        ) & 0x01\n\
+      \n        state = (\n            (state >> 1)\n            | (feedback << 15)\n\
+      \        ) & 0xFFFF\n\n        output_bit = state & 0x01\n\n        return state,\
+      \ output_bit\n\n    @classmethod\n    def _generate_preamble_indices(\n    \
+      \    cls,\n        M,\n        preamble_len,\n        seed\n    ):\n       \
+      \ bits_per_symbol = int(math.log2(M))\n\n        state = int(seed) & 0xFFFF\n\
+      \n        if state == 0:\n            state = 0xACE1\n\n        preamble = np.zeros(\n\
+      \            preamble_len,\n            dtype=np.uint8,\n        )\n\n     \
+      \   for symbol_number in range(preamble_len):\n            symbol_index = 0\n\
+      \n            for bit_position in range(bits_per_symbol):\n                state,\
+      \ bit = cls._next_lfsr_bit(state)\n\n                symbol_index |= (\n   \
+      \                 int(bit) << bit_position\n                )\n\n          \
+      \  preamble[symbol_number] = np.uint8(\n                symbol_index % M\n \
+      \           )\n\n        return preamble\n\n    def forecast(self, noutput_items,\
+      \ ninputs):\n        # Durante el pre\xE1mbulo no se necesita entrada.\n   \
+      \     if self.preamble_position < self.preamble_len:\n            return [0]\n\
+      \n        return [int(noutput_items)]\n\n    def general_work(self, input_items,\
+      \ output_items):\n        symbols_in = input_items[0]\n        symbols_out =\
+      \ output_items[0]\n\n        produced = 0\n        consumed = 0\n\n        #\
+      \ 1. Emitir pre\xE1mbulo.\n        while (\n            produced < len(symbols_out)\n\
+      \            and self.preamble_position < self.preamble_len\n        ):\n  \
+      \          symbols_out[produced] = self.preamble[\n                self.preamble_position\n\
+      \            ]\n\n            self.preamble_position += 1\n            produced\
+      \ += 1\n\n        # 2. Copiar los s\xEDmbolos de datos.\n        available_output\
+      \ = len(symbols_out) - produced\n\n        amount = min(\n            available_output,\n\
+      \            len(symbols_in),\n        )\n\n        if amount > 0:\n       \
+      \     symbols_out[\n                produced:produced + amount\n           \
+      \ ] = symbols_in[:amount]\n\n            produced += amount\n            consumed\
+      \ += amount\n\n        if consumed > 0:\n            self.consume(0, consumed)\n\
+      \n        return produced"
+    affinity: ''
+    alias: M-QAM Symbol Preamble Inserter
+    comment: M-QAM Symbol Preamble Inserter
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    preamble_len: preamble_len
+    seed: preamble_seed
+  states:
+    _io_cache: "('M-QAM PN Preamble Inserter', 'blk', [('M', '16'), ('preamble_len',\
+      \ '64'), ('seed', '44257')], [('0', 'byte', 1)], [('0', 'byte', 1)], '\\n  \
+      \  Inserta un pre\xE1mbulo pseudoaleatorio antes de los s\xEDmbolos de datos.\\\
+      n\\n    Entrada:\\n        uint8: \xEDndices M-QAM de los datos.\\n\\n    Salida:\\\
+      n        uint8: pre\xE1mbulo PN seguido de los \xEDndices de datos.\\n    ',\
+      \ ['M', 'preamble_len', 'seed'])"
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [816, 424.0]
+    rotation: 0
+    state: enabled
+- name: import_0
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: import math
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [864, 16.0]
+    rotation: 0
+    state: enabled
+- name: import_1
+  id: import
+  parameters:
+    alias: ''
+    comment: ''
+    imports: from gnuradio.filter import firdes
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [864, 104.0]
+    rotation: 0
+    state: enabled
+- name: interp_fir_filter_xxx_0
+  id: interp_fir_filter_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    interp: sps
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_delay: '0'
+    taps: rrc_taps_tx
+    type: ccf
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1488, 432.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_const_sink_x_0_0
+  id: qtgui_const_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    grid: 'True'
+    gui_hint: 0,0,1,1
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    marker1: '0'
+    marker10: '0'
+    marker2: '0'
+    marker3: '0'
+    marker4: '0'
+    marker5: '0'
+    marker6: '0'
+    marker7: '0'
+    marker8: '0'
+    marker9: '0'
+    name: "\"Constelaci\xF3n TX de S\xEDmbolos\""
+    nconnections: '1'
+    size: '256'
+    style1: '0'
+    style10: '0'
+    style2: '0'
+    style3: '0'
+    style4: '0'
+    style5: '0'
+    style6: '0'
+    style7: '0'
+    style8: '0'
+    style9: '0'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    xmax: '2'
+    xmin: '-2'
+    ymax: '2'
+    ymin: '-2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1488, 520.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    average: '0.2'
+    axislabels: 'True'
+    bw: samp_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'False'
+    fc: '0'
+    fftsize: '1024'
+    freqhalf: 'False'
+    grid: 'True'
+    gui_hint: 2,0,1,1
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '"Espectro TX M-QAM"'
+    nconnections: '1'
+    norm_window: 'False'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    ymax: '10'
+    ymin: '-120'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1712, 536.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_0
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: 1,0,1,1
+    label1: TX - Componente I
+    label10: Signal 10
+    label2: TX - Componente Q
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: "\"Se\xF1al temporal TX en banda base\""
+    nconnections: '1'
+    size: '1024'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '2'
+    ymin: '-2'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1712, 648.0]
+    rotation: 0
+    state: enabled
+- name: rational_resampler_xxx_0
+  id: rational_resampler_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    decim: resamp_decim
+    fbw: '0'
+    interp: resamp_interp
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    taps: '[]'
+    type: ccc
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1704, 416.0]
+    rotation: 0
+    state: enabled
+- name: soapy_hackrf_sink_0
+  id: soapy_hackrf_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: 'False'
+    bandwidth: '0'
+    center_freq: freq
+    comment: ''
+    dev_args: ''
+    samp_rate: rf_samp_rate
+    type: fc32
+    vga: '8'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2064, 448.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [blocks_file_source_0, '0', blocks_head_5, '0']
+- [blocks_head_1, '0', blocks_file_sink_0_0, '0']
+- [blocks_head_5, '0', epy_block_3, '0']
+- [blocks_head_6, '0', blocks_file_sink_2, '0']
+- [blocks_head_7, '0', blocks_file_sink_3, '0']
+- [blocks_head_7, '0', epy_block_0, '0']
+- [blocks_multiply_const_vxx_0, '0', soapy_hackrf_sink_0, '0']
+- [blocks_repack_bits_bb_0, '0', blocks_head_1, '0']
+- [blocks_repack_bits_bb_0, '0', epy_block_4, '0']
+- [epy_block_0, '0', interp_fir_filter_xxx_0, '0']
+- [epy_block_0, '0', qtgui_const_sink_x_0_0, '0']
+- [epy_block_3, '0', blocks_head_6, '0']
+- [epy_block_3, '0', blocks_repack_bits_bb_0, '0']
+- [epy_block_4, '0', blocks_head_7, '0']
+- [interp_fir_filter_xxx_0, '0', qtgui_freq_sink_x_0, '0']
+- [interp_fir_filter_xxx_0, '0', qtgui_time_sink_x_0, '0']
+- [interp_fir_filter_xxx_0, '0', rational_resampler_xxx_0, '0']
+- [rational_resampler_xxx_0, '0', blocks_multiply_const_vxx_0, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0
